@@ -1,0 +1,397 @@
+{
+    "title": "بنك أسئلة مقدمة في النظم الموزعة (Introduction to Distributed Systems)",
+    "course": "النظم الموزعة - المستوى الرابع",
+    "total_questions": 35,
+    "questions": [
+        {
+            "id": 1,
+            "type": "multiple_choice",
+            "question": "أي من التالي يُعد من العناصر الأساسية للنظام الموزع ويُمثل أجهزة الكمبيوتر أو الخوادم المشاركة؟",
+            "options": [
+                "البروتوكولات (Protocols)",
+                "العقد (Nodes)",
+                "الشبكة (Network)",
+                "البيانات (Data)"
+            ],
+            "correct_answer": "العقد (Nodes)"
+        },
+        {
+            "id": 2,
+            "type": "multiple_choice",
+            "question": "ما هو العنصر المسؤول عن قواعد تنظيم نقل البيانات في النظام الموزع مثل HTTP و TCP/IP؟",
+            "options": [
+                "البرمجيات (Software)",
+                "بروتوكولات الاتصال (Protocols)",
+                "العقد (Nodes)",
+                "شبكة الاتصال (Network)"
+            ],
+            "correct_answer": "بروتوكولات الاتصال (Protocols)"
+        },
+        {
+            "id": 3,
+            "type": "multiple_choice",
+            "question": "ما هو المصطلح الذي يعبر عن قدرة كل جهاز على تنفيذ العمليات بصورة مستقلة باستخدام معالجه وذاكرته الخاصة؟",
+            "options": [
+                "الشفافية (Transparency)",
+                "الاستقلالية (Autonomy)",
+                "التزامن (Concurrency)",
+                "عدم التجانس (Heterogeneity)"
+            ],
+            "correct_answer": "الاستقلالية (Autonomy)"
+        },
+        {
+            "id": 4,
+            "type": "multiple_choice",
+            "question": "ما هو الجسر الذي يربط بين الاستقلالية والشفافية في النظم الموزعة؟",
+            "options": [
+                "غياب الساعة الموحدة",
+                "التعاون وتبادل الرسائل",
+                "التوسع الرأسي",
+                "الأعطال المستقلة"
+            ],
+            "correct_answer": "التعاون وتبادل الرسائل"
+        },
+        {
+            "id": 5,
+            "type": "multiple_choice",
+            "question": "ماذا يُسمى توزيع المهام الضخمة لتعمل الأجهزة بالتوازي بهدف زيادة سرعة الأداء؟",
+            "options": [
+                "مشاركة الموارد (Resource Sharing)",
+                "المعالجة المتوازية (Parallel Processing)",
+                "الشفافية (Transparency)",
+                "التوسع الرأسي (Vertical Scaling)"
+            ],
+            "correct_answer": "المعالجة المتوازية (Parallel Processing)"
+        },
+        {
+            "id": 6,
+            "type": "multiple_choice",
+            "question": "إضافة أجهزة أو خوادم جديدة للنظام لزيادة قدرته يُعرف بـ:",
+            "options": [
+                "التوسع الرأسي (Vertical Scaling)",
+                "التوسع الأفقي (Horizontal Scaling)",
+                "تحمل الأعطال (Fault Tolerance)",
+                "المعالجة المركزية"
+            ],
+            "correct_answer": "التوسع الأفقي (Horizontal Scaling)"
+        },
+        {
+            "id": 7,
+            "type": "multiple_choice",
+            "question": "زيادة إمكانيات الجهاز أو الخادم نفسه (مثل زيادة المعالج أو الذاكرة) يُعرف بـ:",
+            "options": [
+                "التوسع الأفقي (Horizontal Scaling)",
+                "التوسع الرأسي (Vertical Scaling)",
+                "الأعطال المستقلة (Independent Failures)",
+                "الانفتاح (Openness)"
+            ],
+            "correct_answer": "التوسع الرأسي (Vertical Scaling)"
+        },
+        {
+            "id": 8,
+            "type": "multiple_choice",
+            "question": "استمرار خدمات النظام وإعادة توجيه الطلبات لخادم احتياطي فور تعطل أحد المكونات يُسمى:",
+            "options": [
+                "تحمل الأعطال (Fault Tolerance)",
+                "عدم التجانس (Heterogeneity)",
+                "غياب الساعة الموحدة",
+                "التزامن (Concurrency)"
+            ],
+            "correct_answer": "تحمل الأعطال (Fault Tolerance)"
+        },
+        {
+            "id": 9,
+            "type": "multiple_choice",
+            "question": "أي من عناصر الأمان (Security) التالية يتعلق بضمان عدم تغيير البيانات أو العبث بها؟",
+            "options": [
+                "السرية (Confidentiality)",
+                "سلامة البيانات (Integrity)",
+                "التوافر (Availability)",
+                "الشفافية (Transparency)"
+            ],
+            "correct_answer": "سلامة البيانات (Integrity)"
+        },
+        {
+            "id": 10,
+            "type": "multiple_choice",
+            "question": "نوع الشفافية الذي يُخفي الموقع الحقيقي للموارد عن المستخدم هو:",
+            "options": [
+                "شفافية الوصول (Access Transparency)",
+                "شفافية الموقع (Location Transparency)",
+                "شفافية الانتقال (Migration Transparency)",
+                "شفافية الأعطال (Failure Transparency)"
+            ],
+            "correct_answer": "شفافية الموقع (Location Transparency)"
+        },
+        {
+            "id": 11,
+            "type": "multiple_choice",
+            "question": "نوع الشفافية الذي يُخفي وجود نسخ متعددة من البيانات في النظام هو:",
+            "options": [
+                "شفافية النسخ (Replication Transparency)",
+                "شفافية التزامن (Concurrency Transparency)",
+                "شفافية الموقع (Location Transparency)",
+                "شفافية الانتقال (Migration Transparency)"
+            ],
+            "correct_answer": "شفافية النسخ (Replication Transparency)"
+        },
+        {
+            "id": 12,
+            "type": "multiple_choice",
+            "question": "نوع الشفافية الذي يُخفي انتقال الموارد من مكان لآخر أثناء عمل النظام هو:",
+            "options": [
+                "شفافية الوصول (Access Transparency)",
+                "شفافية الانتقال (Migration Transparency)",
+                "شفافية التزامن (Concurrency Transparency)",
+                "شفافية الأعطال (Failure Transparency)"
+            ],
+            "correct_answer": "شفافية الانتقال (Migration Transparency)"
+        },
+        {
+            "id": 13,
+            "type": "multiple_choice",
+            "question": "ما هو نوع الشفافية المسؤول عن إخفاء اختلاف طريقة الوصول إلى الموارد؟",
+            "options": [
+                "شفافية الموقع",
+                "شفافية الوصول (Access Transparency)",
+                "شفافية النسخ",
+                "شفافية الأعطال"
+            ],
+            "correct_answer": "شفافية الوصول (Access Transparency)"
+        },
+        {
+            "id": 14,
+            "type": "multiple_choice",
+            "question": "ماذا يُعني مصطلح (Heterogeneity) في خصائص النظم الموزعة؟",
+            "options": [
+                "اختلاف الساعات المحلية",
+                "اختلاف الأجهزة والأنظمة ولغات البرمجة",
+                "تعطل جزء دون الكل",
+                "تنفيذ عمليات متزامنة"
+            ],
+            "correct_answer": "اختلاف الأجهزة والأنظمة ولغات البرمجة"
+        },
+        {
+            "id": 15,
+            "type": "multiple_choice",
+            "question": "ماذا يُعني مصطلح (No Global Clock)؟",
+            "options": [
+                "تعطل الخادم الرئيسي",
+                "اختلاف التوقيت المحلي بين الأجهزة",
+                "غياب بروتوكولات الاتصال",
+                "عدم وجود نسخ احتياطية"
+            ],
+            "correct_answer": "اختلاف التوقيت المحلي بين الأجهزة"
+        },
+        {
+            "id": 16,
+            "type": "multiple_choice",
+            "question": "ما الذي يميز النظام الموزع عن النظام المركزي في التعامل مع الأعطال؟",
+            "options": [
+                "تعطل أي جهاز يوقف النظام بالكامل",
+                "تستمر بعض الخدمات عند تعطل جزء من النظام",
+                "لا توجد أعطال في النظم الموزعة أبداً",
+                "النظام المركزي أكثر تحملاً للأعطال"
+            ],
+            "correct_answer": "تستمر بعض الخدمات عند تعطل جزء من النظام"
+        },
+        {
+            "id": 17,
+            "type": "multiple_choice",
+            "question": "أي من التالي يُعد مثالاً على مرحلة (الماضي) في تطور النظم؟",
+            "options": [
+                "الحوسبة السحابية (Cloud)",
+                "إنترنت الأشياء (IoT)",
+                "الحاسوب المركزي (Mainframe)",
+                "الحوسبة الطرفية (Edge)"
+            ],
+            "correct_answer": "الحاسوب المركزي (Mainframe)"
+        },
+        {
+            "id": 18,
+            "type": "multiple_choice",
+            "question": "اعتماد معايير موحدة تسمح للأنظمة المختلفة بالتواصل والعمل معاً يُحقق هدف:",
+            "options": [
+                "الانفتاح (Openness)",
+                "السرية (Confidentiality)",
+                "المعالجة المتوازية",
+                "عدم التجانس"
+            ],
+            "correct_answer": "الانفتاح (Openness)"
+        },
+        {
+            "id": 19,
+            "type": "multiple_choice",
+            "question": "أي من الأنظمة التالية يعتمد على حساسات وكاميرات تتبادل البيانات مع خوادم سحابية؟",
+            "options": [
+                "محركات البحث",
+                "إنترنت الأشياء (IoT)",
+                "البنوك الإلكترونية",
+                "أنظمة الجامعات"
+            ],
+            "correct_answer": "إنترنت الأشياء (IoT)"
+        },
+        {
+            "id": 20,
+            "type": "multiple_choice",
+            "question": "ما هي النتيجة النهائية التي يراها المستخدم عند تعامله مع النظام الموزع؟",
+            "options": [
+                "قائمة بالخوادم المتصلة",
+                "نظام واحد متكامل",
+                "توقيت كل عقدة على حدة",
+                "بروتوكولات التشفير المستخدمة"
+            ],
+            "correct_answer": "نظام واحد متكامل"
+        },
+        {
+            "id": 21,
+            "type": "true_false",
+            "question": "في النظام الموزع، يجب على المستخدم معرفة مكان وجود البيانات وأي خادم يقوم بمعالجتها.",
+            "options": [
+                "صح",
+                "خطأ"
+            ],
+            "correct_answer": "خطأ"
+        },
+        {
+            "id": 22,
+            "type": "true_false",
+            "question": "النظام الموزع أفضل دائماً من النظام المركزي في جميع الحالات والتطبيقات.",
+            "options": [
+                "صح",
+                "خطأ"
+            ],
+            "correct_answer": "خطأ"
+        },
+        {
+            "id": 23,
+            "type": "true_false",
+            "question": "تُعد إدارة النظام الموزع أكثر تعقيداً من النظام المركزي بسبب التزامن والأمان.",
+            "options": [
+                "صح",
+                "خطأ"
+            ],
+            "correct_answer": "صح"
+        },
+        {
+            "id": 24,
+            "type": "true_false",
+            "question": "في النظام المركزي، إذا تعطل المركز الرئيسي تتوقف الخدمة بالكامل.",
+            "options": [
+                "صح",
+                "خطأ"
+            ],
+            "correct_answer": "صح"
+        },
+        {
+            "id": 25,
+            "type": "true_false",
+            "question": "يُقصد بالـ Concurrency تنفيذ عمليات متزامنة على أجهزة مختلفة.",
+            "options": [
+                "صح",
+                "خطأ"
+            ],
+            "correct_answer": "صح"
+        },
+        {
+            "id": 26,
+            "type": "true_false",
+            "question": "مشاركة الموارد (Resource Sharing) تؤدي إلى زيادة التكاليف وتعقيد إدارة الطابعات وقواعد البيانات.",
+            "options": [
+                "صح",
+                "خطأ"
+            ],
+            "correct_answer": "خطأ"
+        },
+        {
+            "id": 27,
+            "type": "true_false",
+            "question": "شفافية الأعطال (Failure Transparency) تعني إخفاء آثار الأعطال وعملية التعافي منها عن المستخدم.",
+            "options": [
+                "صح",
+                "خطأ"
+            ],
+            "correct_answer": "صح"
+        },
+        {
+            "id": 28,
+            "type": "true_false",
+            "question": "الأعطال المستقلة (Independent Failures) تعني أن تعطل جزء من النظام يؤدي فوراً إلى توقف الكل.",
+            "options": [
+                "صح",
+                "خطأ"
+            ],
+            "correct_answer": "خطأ"
+        },
+        {
+            "id": 29,
+            "type": "true_false",
+            "question": "في النظام الموزع، تمتلك جميع الأجهزة ساعة عالمية واحدة متطابقة تماماً (Global Clock).",
+            "options": [
+                "صح",
+                "خطأ"
+            ],
+            "correct_answer": "خطأ"
+        },
+        {
+            "id": 30,
+            "type": "true_false",
+            "question": "تُعد الحوسبة السحابية ومحركات البحث ومنصات التواصل الاجتماعي من أبرز تطبيقات النظم الموزعة.",
+            "options": [
+                "صح",
+                "خطأ"
+            ],
+            "correct_answer": "صح"
+        },
+        {
+            "id": 31,
+            "type": "true_false",
+            "question": "التوسع الأفقي يعني زيادة مواصفات الجهاز الواحد مثل المعالج والذاكرة.",
+            "options": [
+                "صح",
+                "خطأ"
+            ],
+            "correct_answer": "خطأ"
+        },
+        {
+            "id": 32,
+            "type": "true_false",
+            "question": "في نظام جامعة إلكتروني موزع، إذا تعطل خادم المكتبة يتوقف خادم الدرجات وخادم التسجيل عن العمل.",
+            "options": [
+                "صح",
+                "خطأ"
+            ],
+            "correct_answer": "خطأ"
+        },
+        {
+            "id": 33,
+            "type": "true_false",
+            "question": "الاعتمادية (Reliability) تهدف إلى تقديم نتائج صحيحة ومستمرة حتى مع وجود أعطال.",
+            "options": [
+                "صح",
+                "خطأ"
+            ],
+            "correct_answer": "صح"
+        },
+        {
+            "id": 34,
+            "type": "true_false",
+            "question": "بروتوكولات الاتصال مثل HTTP و TCP/IP غير ضرورية لعمل النظم الموزعة.",
+            "options": [
+                "صح",
+                "خطأ"
+            ],
+            "correct_answer": "خطأ"
+        },
+        {
+            "id": 35,
+            "type": "true_false",
+            "question": "تُستخدم النظم المركزية بشكل أمثل في الأنظمة الصغيرة ذات التوسع المحدود.",
+            "options": [
+                "صح",
+                "خطأ"
+            ],
+            "correct_answer": "صح"
+        }
+    ]
+}

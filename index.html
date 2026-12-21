@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>اختبار النظم الموزعة</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- الهيدر -->
+    <header class="bg-indigo-600 text-white shadow-md sticky top-0 z-10">
+        <div class="max-w-md mx-auto px-4 py-3 flex items-center justify-between">
+            <h1 class="text-lg font-bold">اختبارات النظم الموزعة</h1>
+            <button id="homeBtn" onclick="goHome()" class="hidden text-xs bg-indigo-500 hover:bg-indigo-400 px-3 py-1.5 rounded-lg font-semibold transition">
+                القائمة الرئيسية
+            </button>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-1 w-full max-w-md mx-auto p-4 flex flex-col justify-center">
+
+        <!-- 1. شاشة اختيار الملزمة -->
+        <section id="homeScreen" class="space-y-4">
+            <div class="text-center mb-6">
+                <h2 class="text-2xl font-extrabold text-slate-800">اختر الملزمة</h2>
+                <p class="text-sm text-slate-500 mt-1">حدد الملزمة التي ترغب في اختبار نفسك بها</p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-3">
+                <button onclick="loadQuiz('quiz1.json', 'الملزمة الأولى')" class="w-full bg-white p-4 rounded-2xl shadow-sm border border-slate-200 hover:border-indigo-500 active:scale-[0.98] transition flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center text-lg">1</span>
+                        <div class="text-right">
+                            <div class="font-bold text-slate-800">الملزمة الأولى</div>
+                            <div class="text-xs text-slate-400">مقدمة في النظم الموزعة</div>
+                        </div>
+                    </div>
+                    <span class="text-indigo-500 font-bold text-xl">←</span>
+                </button>
+
+                <button onclick="loadQuiz('quiz2.json', 'الملزمة الثانية')" class="w-full bg-white p-4 rounded-2xl shadow-sm border border-slate-200 hover:border-indigo-500 active:scale-[0.98] transition flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center text-lg">2</span>
+                        <div class="text-right">
+                            <div class="font-bold text-slate-800">الملزمة الثانية</div>
+                            <div class="text-xs text-slate-400">اضغط لبدء الاختبار</div>
+                        </div>
+                    </div>
+                    <span class="text-indigo-500 font-bold text-xl">←</span>
+                </button>
+
+                <button onclick="loadQuiz('quiz3.json', 'الملزمة الثالثة')" class="w-full bg-white p-4 rounded-2xl shadow-sm border border-slate-200 hover:border-indigo-500 active:scale-[0.98] transition flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center text-lg">3</span>
+                        <div class="text-right">
+                            <div class="font-bold text-slate-800">الملزمة الثالثة</div>
+                            <div class="text-xs text-slate-400">اضغط لبدء الاختبار</div>
+                        </div>
+                    </div>
+                    <span class="text-indigo-500 font-bold text-xl">←</span>
+                </button>
+
+                <button onclick="loadQuiz('quiz4.json', 'الملزمة الرابعة')" class="w-full bg-white p-4 rounded-2xl shadow-sm border border-slate-200 hover:border-indigo-500 active:scale-[0.98] transition flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center text-lg">4</span>
+                        <div class="text-right">
+                            <div class="font-bold text-slate-800">الملزمة الرابعة</div>
+                            <div class="text-xs text-slate-400">اضغط لبدء الاختبار</div>
+                        </div>
+                    </div>
+                    <span class="text-indigo-500 font-bold text-xl">←</span>
+                </button>
+            </div>
+
+            <!-- رسالة الخطأ في حال لم يتم العثور على الملف -->
+            <div id="errorBox" class="hidden mt-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm text-center"></div>
+        </section>
+
+        <!-- 2. شاشة التحميل -->
+        <section id="loadingScreen" class="hidden text-center py-12">
+            <div class="inline-block w-10 h-10 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin mb-3"></div>
+            <p class="text-slate-600 font-semibold">جاري تحميل الأسئلة...</p>
+        </section>
+
+        <!-- 3. شاشة الاختبار -->
+        <section id="quizScreen" class="hidden flex flex-col gap-4">
+            <!-- شريط التقدم والمعلومات -->
+            <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-200">
+                <div class="flex justify-between items-center text-xs font-bold text-slate-500 mb-2">
+                    <span id="quizTitle" class="text-indigo-600">الملزمة الأولى</span>
+                    <span id="questionCounter">1 / 35</span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                    <div id="progressBar" class="bg-indigo-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- بطاقة السؤال -->
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
+                <span id="questionTypeBadge" class="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 mb-3">
+                    اختيار من متعدد
+                </span>
+                <h3 id="questionText" class="text-lg font-bold text-slate-800 leading-relaxed mb-5">
+                    نص السؤال يظهر هنا...
+                </h3>
+
+                <!-- الخيارات -->
+                <div id="optionsContainer" class="space-y-2.5"></div>
+            </div>
+
+            <!-- زر التالي -->
+            <button id="nextBtn" onclick="nextQuestion()" disabled class="w-full py-3.5 rounded-2xl font-bold text-white bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 disabled:cursor-not-allowed transition shadow-sm">
+                السؤال التالي
+            </button>
+        </section>
+
+        <!-- 4. شاشة النتيجة -->
+        <section id="resultScreen" class="hidden bg-white p-6 rounded-3xl shadow-sm border border-slate-200 text-center space-y-5">
+            <div class="w-20 h-20 mx-auto rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center text-3xl font-extrabold" id="resultPercent">
+                0%
+            </div>
+            <div>
+                <h2 class="text-2xl font-extrabold text-slate-800">انتهى الاختبار!</h2>
+                <p id="resultSubtitle" class="text-sm text-slate-500 mt-1">أحسنت يا بطل</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 bg-slate-50 p-4 rounded-2xl">
+                <div>
+                    <div class="text-xs text-slate-400 font-semibold">إجابات صحيحة</div>
+                    <div id="correctCount" class="text-2xl font-extrabold text-emerald-600">0</div>
+                </div>
+                <div>
+                    <div class="text-xs text-slate-400 font-semibold">إجابات خاطئة</div>
+                    <div id="wrongCount" class="text-2xl font-extrabold text-rose-500">0</div>
+                </div>
+            </div>
+
+            <div class="space-y-2.5 pt-2">
+                <button onclick="restartQuiz()" class="w-full py-3.5 rounded-2xl font-bold text-white bg-indigo-600 hover:bg-indigo-700 transition">
+                    إعادة نفس الملزمة
+                </button>
+                <button onclick="goHome()" class="w-full py-3.5 rounded-2xl font-bold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 transition">
+                    اختيار ملزمة أخرى
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        let questions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let answered = false;
+        let currentQuizTitle = '';
+        let currentJsonFile = '';
+
+        const homeScreen = document.getElementById('homeScreen');
+        const loadingScreen = document.getElementById('loadingScreen');
+        const quizScreen = document.getElementById('quizScreen');
+        const resultScreen = document.getElementById('resultScreen');
+        const homeBtn = document.getElementById('homeBtn');
+        const errorBox = document.getElementById('errorBox');
+
+        function showScreen(screen) {
+            [homeScreen, loadingScreen, quizScreen, resultScreen].forEach(s => s.classList.add('hidden'));
+            screen.classList.remove('hidden');
+            homeBtn.classList.toggle('hidden', screen === homeScreen);
+        }
+
+        async function loadQuiz(filename, title) {
+            errorBox.classList.add('hidden');
+            currentJsonFile = filename;
+            currentQuizTitle = title;
+            showScreen(loadingScreen);
+
+            try {
+                const response = await fetch(`./${filename}`);
+                if (!response.ok) throw new Error(`لم يتم العثور على الملف ${filename}`);
+                
+                const data = await response.json();
+                if (!data.questions || !Array.isArray(data.questions) || data.questions.length === 0) {
+                    throw new Error('ملف الأسئلة فارغ أو غير صالح.');
+                }
+
+                questions = data.questions;
+                currentQuizTitle = data.title || title;
+                startQuiz();
+            } catch (err) {
+                showScreen(homeScreen);
+                errorBox.textContent = `تعذر تحميل (${filename}). تأكد من وجود الملف بجانب صفحة HTML.`;
+                errorBox.classList.remove('hidden');
+            }
+        }
+
+        function startQuiz() {
+            currentIndex = 0;
+            score = 0;
+            document.getElementById('quizTitle').textContent = currentQuizTitle;
+            showScreen(quizScreen);
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            answered = false;
+            const q = questions[currentIndex];
+            const total = questions.length;
+
+            document.getElementById('questionCounter').textContent = `${currentIndex + 1} / ${total}`;
+            document.getElementById('progressBar').style.width = `${((currentIndex + 1) / total) * 100}%`;
+            document.getElementById('questionTypeBadge').textContent = q.type === 'true_false' ? 'صح أو خطأ' : 'اختيار من متعدد';
+            document.getElementById('questionText').textContent = q.question;
+
+            const nextBtn = document.getElementById('nextBtn');
+            nextBtn.disabled = true;
+            nextBtn.textContent = currentIndex === total - 1 ? 'عرض النتيجة' : 'السؤال التالي';
+
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach(option => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-right p-4 rounded-xl border-2 border-slate-200 bg-white font-semibold text-slate-700 hover:border-indigo-400 active:scale-[0.99] transition';
+                btn.textContent = option;
+                btn.onclick = () => selectAnswer(btn, option, q.correct_answer);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(selectedBtn, selectedOption, correctAnswer) {
+            if (answered) return;
+            answered = true;
+
+            const buttons = document.querySelectorAll('#optionsContainer button');
+            buttons.forEach(btn => {
+                btn.disabled = true;
+                btn.classList.remove('hover:border-indigo-400');
+
+                if (btn.textContent === correctAnswer) {
+                    btn.classList.remove('border-slate-200', 'bg-white', 'text-slate-700');
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-800');
+                }
+            });
+
+            if (selectedOption === correctAnswer) {
+                score++;
+            } else {
+                selectedBtn.classList.remove('border-slate-200', 'bg-white', 'text-slate-700');
+                selectedBtn.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-800');
+            }
+
+            document.getElementById('nextBtn').disabled = false;
+        }
+
+        function nextQuestion() {
+            if (currentIndex < questions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            const total = questions.length;
+            const wrong = total - score;
+            const percent = Math.round((score / total) * 100);
+
+            document.getElementById('correctCount').textContent = score;
+            document.getElementById('wrongCount').textContent = wrong;
+            document.getElementById('resultPercent').textContent = `${percent}%`;
+
+            let msg = 'تحتاج مراجعة بسيطة، بالتوفيق!';
+            if (percent >= 90) msg = 'ممتاز جداً! مستواك رائع 🔥';
+            else if (percent >= 75) msg = 'جيد جداً، استمر على هذا الأداء!';
+            else if (percent >= 50) msg = 'جيد، يمكنك التحسن أكثر.';
+
+            document.getElementById('resultSubtitle').textContent = msg;
+            showScreen(resultScreen);
+        }
+
+        function restartQuiz() {
+            startQuiz();
+        }
+
+        function goHome() {
+            showScreen(homeScreen);
+        }
+    </script>
+</body>
+</html>
